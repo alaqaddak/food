@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="طلب حذف حساب وبيانات المستخدم في تطبيق على قدّك.">
+  <meta name="theme-color" content="#8B0000">
+  <title>حذف الحساب | على قدّك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="على قدّك - الرئيسية">
+      <img src="logo.png" alt="شعار مطعم على قدّك">
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" >الرئيسية</a>
+      <a href="privacy.html" >سياسة الخصوصية</a>
+      <a href="terms.html" >شروط الاستخدام</a>
+      <a href="contact.html" >اتصل بنا</a>
+      <a href="delete-account.html" aria-current="page">حذف الحساب</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="page-hero"><div class="container"><h1>حذف الحساب</h1><p>يمكنك طلب حذف حسابك والبيانات المرتبطة به.</p></div></section>
+  <section class="content-section"><div class="container"><article class="content-card">
+    <h2>طلب حذف حسابك من تطبيق على قدّك</h2>
+    <p>أدخل رقم الهاتف المرتبط بحسابك في التطبيق. يجب أن يتكون الرقم من 9 أرقام وأن يبدأ بأحد الرموز التالية: 78 أو 73 أو 71 أو 77.</p>
+    <form id="deleteForm" class="site-form">
+      <label for="phoneNumber">رقم الهاتف المسجل في التطبيق</label>
+      <input id="phoneNumber" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national"
+        placeholder="مثال: 771234567" pattern="(?:78|73|71|77)[0-9]{7}" minlength="9" maxlength="9" required
+        aria-describedby="phoneHelp">
+      <small id="phoneHelp" class="form-note">أدخل 9 أرقام فقط، دون مفتاح الدولة أو مسافات.</small>
+      <label class="confirm-check"><input id="deleteConsent" type="checkbox" required>
+        أقرّ بأنني صاحب الحساب وأفهم أن طلب الحذف لا يمكن التراجع عنه بعد بدء تنفيذه.</label>
+      <button class="btn form-submit" type="submit">متابعة طلب حذف الحساب</button>
+    </form>
+    <div id="deleteWarning" class="notice notice-warning" hidden>
+      <h3>تنبيه مهم قبل التأكيد</h3>
+      <p>طلب حذف الحساب والبيانات المرتبطة به إجراء لا يمكن التراجع عنه بعد بدء تنفيذه. بعد إرسال الطلب ومراجعته، سيتم حذف الحساب وبياناته خلال 12 ساعة من اعتماد الطلب، مع استثناء البيانات التي يلزم الاحتفاظ بها نظاماً إن وجدت.</p>
+      <button id="confirmDelete" class="btn form-submit" type="button">أؤكد إرسال طلب الحذف</button>
+      <button id="cancelDelete" class="btn-secondary" type="button">إلغاء</button>
+    </div>
+    <p id="deleteStatus" class="notice" role="status" aria-live="polite" hidden></p>
+    <p class="form-note">سيتم تجهيز رسالة بريد إلكتروني إلى <a href="mailto:alaqaddak@gmail.com">alaqaddak@gmail.com</a>. لا يصبح الطلب قيد المراجعة إلا بعد إرسال الرسالة فعلياً ووصولها إلينا.</p>
+  </article></div></section>
+</main>
+<script>
+  const deleteForm = document.getElementById('deleteForm');
+  const warning = document.getElementById('deleteWarning');
+  const statusBox = document.getElementById('deleteStatus');
+  const phoneInput = document.getElementById('phoneNumber');
+  let pendingPhone = '';
+
+  deleteForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!deleteForm.reportValidity()) return;
+    pendingPhone = phoneInput.value.trim();
+    warning.hidden = false;
+    statusBox.hidden = true;
+    warning.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('cancelDelete').addEventListener('click', function () {
+    warning.hidden = true;
+    pendingPhone = '';
+  });
+
+  document.getElementById('confirmDelete').addEventListener('click', function () {
+    if (!pendingPhone) return;
+    const subject = encodeURIComponent('طلب حذف حساب من تطبيق على قدّك');
+    const body = encodeURIComponent(
+      'أطلب حذف حسابي والبيانات المرتبطة به في تطبيق على قدّك.\n' +
+      'رقم الهاتف المسجل: ' + pendingPhone + '\n' +
+      'أؤكد أنني أفهم أن الطلب لا يمكن التراجع عنه بعد بدء التنفيذ.'
+    );
+    statusBox.textContent = 'تم تجهيز رسالة طلب الحذف. أرسل الرسالة من تطبيق البريد حتى يصل طلبك إلينا ويبدأ مراجعته. لن يُسجل الطلب لدينا بمجرد فتح نافذة البريد.';
+    statusBox.hidden = false;
+    warning.hidden = true;
+    window.location.href = 'mailto:alaqaddak@gmail.com?subject=' + subject + '&body=' + body;
+  });
+</script>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> على قدّك. جميع الحقوق محفوظة.</p>
+    <p class="footer-contact">للتواصل: <a href="tel:+967774206290" dir="ltr">+967774206290</a> · <a href="mailto:alaqaddak@gmail.com">alaqaddak@gmail.com</a></p>
+    <nav class="footer-nav" aria-label="روابط التذييل">
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="terms.html">شروط الاستخدام</a>
+      <a href="contact.html">اتصل بنا</a>
+      <a href="delete-account.html">حذف الحساب</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

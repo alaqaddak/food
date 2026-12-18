@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="طرق التواصل مع مطعم على قدّك.">
+  <meta name="theme-color" content="#8B0000">
+  <title>اتصل بنا | على قدّك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="على قدّك - الرئيسية">
+      <img src="logo.png" alt="شعار مطعم على قدّك">
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" >الرئيسية</a>
+      <a href="privacy.html" >سياسة الخصوصية</a>
+      <a href="terms.html" >شروط الاستخدام</a>
+      <a href="contact.html" aria-current="page">اتصل بنا</a>
+      <a href="delete-account.html" >حذف الحساب</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="page-hero"><div class="container"><h1>اتصل بنا</h1><p>نحن هنا لمساعدتك في طلباتك واستفساراتك.</p></div></section>
+  <section class="content-section"><div class="container"><article class="content-card">
+    <div class="contact-grid">
+      <div class="contact-item"><strong>الهاتف / واتساب</strong><a href="https://wa.me/967774206290" dir="ltr">+967774206290</a></div>
+      <div class="contact-item"><strong>البريد الإلكتروني</strong><a href="mailto:alaqaddak@gmail.com">alaqaddak@gmail.com</a></div>
+      <div class="contact-item"><strong>ساعات العمل</strong><span>يومياً من 8 صباحاً إلى 11 مساءً</span></div>
+    </div>
+    <div class="contact-form-wrap">
+      <h2>أرسل لنا رسالة</h2>
+      <p>املأ النموذج التالي، وسيفتح تطبيق البريد لديك رسالة جاهزة لإرسالها إلى فريق «على قدّك».</p>
+      <form id="contactForm" class="site-form">
+        <label for="contactName">الاسم</label>
+        <input id="contactName" name="name" type="text" autocomplete="name" required maxlength="100">
+        <label for="contactEmail">البريد الإلكتروني</label>
+        <input id="contactEmail" name="email" type="email" autocomplete="email" required maxlength="150">
+        <label for="contactSubject">موضوع الرسالة</label>
+        <input id="contactSubject" name="subject" type="text" required maxlength="150">
+        <label for="contactMessage">الرسالة</label>
+        <textarea id="contactMessage" name="message" rows="5" required maxlength="3000"></textarea>
+        <button class="btn form-submit" type="submit">متابعة وإرسال الرسالة</button>
+        <p class="form-note">ملاحظة: لن تُرسل الرسالة تلقائياً من الموقع؛ يجب الضغط على «إرسال» في تطبيق البريد الذي سيفتح.</p>
+      </form>
+    </div>
+  </article></div></section>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const subject = encodeURIComponent('رسالة من موقع على قدّك: ' + data.get('subject'));
+      const body = encodeURIComponent(
+        'الاسم: ' + data.get('name') + '\n' +
+        'بريد المرسل: ' + data.get('email') + '\n\n' +
+        data.get('message')
+      );
+      window.location.href = 'mailto:alaqaddak@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> على قدّك. جميع الحقوق محفوظة.</p>
+    <p class="footer-contact">للتواصل: <a href="tel:+967774206290" dir="ltr">+967774206290</a> · <a href="mailto:alaqaddak@gmail.com">alaqaddak@gmail.com</a></p>
+    <nav class="footer-nav" aria-label="روابط التذييل">
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="terms.html">شروط الاستخدام</a>
+      <a href="contact.html">اتصل بنا</a>
+      <a href="delete-account.html">حذف الحساب</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
